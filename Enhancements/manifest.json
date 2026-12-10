@@ -7,8 +7,8 @@
     "BeatSaberMarkupLanguage": "^1.12.0"
   },
   "description": "Adds various extra features and tweaks into Beat Saber like a clock and volume adjustment!",
-  "gameVersion": "1.46.0",
+  "gameVersion": "1.47.0",
   "id": "Enhancements",
   "name": "Enhancements",
-  "version": "3.0.20"
+  "version": "3.0.20+modpack.1"
 }

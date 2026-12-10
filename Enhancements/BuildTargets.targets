@@ -168,7 +168,7 @@
                     badParse = false;
                 }
 
-                if (PluginVersion != "E.R.R" && AssemblyVersion != PluginVersion)
+                if (PluginVersion != "E.R.R" && AssemblyVersion != PluginVersion.Split('+')[0]) // modpack: ignore +build metadata
                 {
                     Log.LogError("Build", "BSMOD01", "", assemblyFile, startLine, startColumn + 1, startLine, endColumn + 1, "PluginVersion {0} in manifest.json does not match AssemblyVersion {1} in AssemblyInfo.cs", PluginVersion, AssemblyVersion, assemblyFile);
                     Log.LogMessage(MessageImportance.High, "PluginVersion {0} does not match AssemblyVersion {1}", PluginVersion, AssemblyVersion);
