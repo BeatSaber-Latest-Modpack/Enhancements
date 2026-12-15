@@ -23,15 +23,18 @@ namespace Enhancements.Volume
             SetMenuPreviewVolume(_volumeSettings.SongPreview);
         }
 
+        private bool IsBackgroundPlaying => _songPreviewPlayer.activeAudioClip != null && _songPreviewPlayer.activeAudioClip == DefaultAudioClip(ref _songPreviewPlayer);
+
         public void SetMenuPreviewVolume(float volume)
         {
-            PreviewVolume(ref _songPreviewPlayer) = volume;
+            if (!IsBackgroundPlaying)
+                PreviewVolume(ref _songPreviewPlayer) = volume;
         }
 
         public void SetMenuAmbienceVolume(float volume)
         {
-            var audioClip = DefaultAudioClip(ref _songPreviewPlayer);
-            _songPreviewPlayer.CrossfadeTo(audioClip, Mathf.Max(-100f, Mathf.Log(volume, 1.1f)), Mathf.Max(Random.Range(0f, audioClip.length - 0.1f), 0f), -1f, null);
+            if (IsBackgroundPlaying)
+                PreviewVolume(ref _songPreviewPlayer) = PreviewPatcher.BackgroundScale * volume;
         }
     }
 }
