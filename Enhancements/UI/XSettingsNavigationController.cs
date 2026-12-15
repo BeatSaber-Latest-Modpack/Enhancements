@@ -7,7 +7,6 @@ using BeatSaberMarkupLanguage.Components;
 using BeatSaberMarkupLanguage.ViewControllers;
 using UnityEngine;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 
 namespace Enhancements.UI
 {
@@ -15,7 +14,6 @@ namespace Enhancements.UI
     [HotReload(RelativePathToLayout = @"..\Views\settings-navigation-view.bsml")]
     public class XSettingsNavigationController : BSMLAutomaticViewController
     {
-        private readonly List<ImageView> _imageViews = new List<ImageView>();
         public event Action<string, int> DidSelectSettingOption;
 
         [UIComponent("list")]
@@ -84,6 +82,7 @@ namespace Enhancements.UI
             }
             tableList.TableView.ReloadData();
             SelectFirstCell();
+            _ = ViewControllerMonkeyCleanup();
         }
 
         protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
@@ -106,11 +105,7 @@ namespace Enhancements.UI
             var rt = tableList.transform as RectTransform;
             rt.sizeDelta = new Vector2(rt.sizeDelta.x, 25);
             await SiraUtil.Extras.Utilities.PauseChamp;
-            if (_imageViews.Count == 0)
-            {
-                _imageViews.AddRange(tableList.GetComponentsInChildren<ImageView>());
-            }
-            foreach (var imageView in _imageViews)
+            foreach (var imageView in tableList.GetComponentsInChildren<ImageView>(true))
             {
                 imageView.SetField("_skew", 0f);
                 imageView.SetVerticesDirty();
